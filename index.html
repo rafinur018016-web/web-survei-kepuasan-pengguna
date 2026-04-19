@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Survei Kepuasan Pengguna</title>
+    <style>
+        /* Menggunakan font modern Serif & Sans-Serif */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+        :root {
+            color-scheme: dark;
+            --primary: #b2bdce;
+            --primary-hover: #cbd2e2;
+            --accent: #60a5fa;
+            --surface: #27272a;
+            --surface-alt: #18181b;
+            --background: #18181b;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --border: #3f3f46;
+            --ring: rgba(59, 130, 246, 0.4);
+            --radius-md: 8px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--background);
+            background-image: radial-gradient(circle at top, #27272a 0%, #18181b 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2.5rem 1rem;
+            min-height: 100vh;
+        }
+
+        h1,
+        h2,
+        legend {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .header-section h1 {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-section p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .card {
+            background-color: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border);
+        }
+
+        /* Styling Form Fieldset */
+        form fieldset {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 2.5rem 1.5rem 1.5rem;
+            margin-bottom: 2.5rem;
+            background-color: var(--surface-alt);
+            position: relative;
+        }
+
+        form legend {
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--primary);
+            padding: 0 1rem;
+            position: absolute;
+            top: -14px;
+            left: 1rem;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-bottom: 2px solid var(--accent);
+            border-radius: 4px;
+        }
+
+        /* Tabel untuk Layout Form (tr, td, th) */
+        table.form-layout {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table.form-layout th,
+        table.form-layout td {
+            padding: 0.85rem 0.5rem;
+            vertical-align: top;
+        }
+
+        table.form-layout th {
+            width: 35%;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-main);
+            padding-top: 1rem;
+        }
+
+        /* Indikator Required */
+        .required::after {
+            content: " *";
+            color: #ef4444;
+        }
+
+        /* Input Styling */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background-color: var(--background);
+            color: var(--text-main);
+            transition: all 0.25s ease;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--ring);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Styling Options (Checkbox & Radio) */
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .option-group-horizontal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background-color: var(--surface);
+            cursor: pointer;
+        }
+
+        .option-item:hover {
+            border-color: var(--accent);
+            background-color: var(--border);
+        }
+
+        .option-item input {
+            width: 1.15rem;
+            height: 1.15rem;
+            accent-color: var(--accent);
+        }
+
+        .option-item label {
+            cursor: pointer;
+            flex-grow: 1;
+        }
+
+        /* Tombol */
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            padding: 0.85rem 2rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="submit"] {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        input[type="submit"]:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        input[type="reset"] {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        input[type="reset"]:hover {
+            background-color: var(--border);
+            color: var(--text-main);
+        }
+
+
+        @media (max-width: 768px) {
+
+            table.form-layout th,
+            table.form-layout td {
+                display: block;
+                width: 100%;
+                padding: 0.5rem 0;
+            }
+
+            .option-group-horizontal {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            input[type="submit"],
+            input[type="reset"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header-section">
+            <h1>Survei Kepuasan Pengguna</h1>
+            <p>Terima kasih telah menggunakan layanan kami. Mohon luangkan waktu Anda untuk memberikan umpan balik.</p>
+        </div>
+
+
+        <!-- Formulir Survei menggunakan layout Tabel -->
+        <div class="card">
+            <h2 style="margin-bottom: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 0.75rem;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                Formulir Kuesioner
+            </h2>
+            <form action="#" id="surveyForm"
+                onsubmit="event.preventDefault(); alert('Terima kasih! Survei Anda telah berhasil dikirim.'); this.reset();">
+
+                <!-- Fieldset 1: Identitas Pribadi -->
+                <fieldset>
+                    <legend>I. Informasi Pribadi</legend>
+                    <table class="form-layout" border="0">
+                        <tr>
+                            <th><label for="nama" class="required">Nama Lengkap</label></th>
+                            <td>
+                                <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda" required
+                                    minlength="3">
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><label for="email" class="required">Alamat Email</label></th>
+                            <td>
+                                <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><label for="telepon">Nomor Telepon <br><span
+                                        style="font-weight:400; color:var(--text-muted); font-size:0.85em;">(Opsional)</span></label>
+                            </th>
+                            <td>
+                                <input type="tel" id="telepon" name="telepon" placeholder="Contoh: 081234567890"
+                                    pattern="[0-9]{10,14}" title="Masukkan 10-14 digit angka">
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><label class="required">Jenis Kelamin</label></th>
+                            <td>
+                                <div class="option-group-horizontal">
+                                    <label class="option-item" for="jk_l">
+                                        <input type="radio" id="jk_l" name="jenis_kelamin" value="Laki-laki" required>
+                                        Laki-laki
+                                    </label>
+                                    <label class="option-item" for="jk_p">
+                                        <input type="radio" id="jk_p" name="jenis_kelamin" value="Perempuan">
+                                        Perempuan
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </fieldset>
+
+                <!-- Fieldset 2: Detail Layanan -->
+                <fieldset>
+                    <legend>II. Detail Interaksi Layanan</legend>
+                    <table class="form-layout" border="0">
+                        <tr>
+                            <th><label for="tanggal_kunjungan" class="required">Tanggal Kunjungan</label></th>
+                            <td>
+                                <input type="date" id="tanggal_kunjungan" name="tanggal_kunjungan" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><label for="kategori_layanan" class="required">Kategori Layanan yang Dinilai</label>
+                            </th>
+                            <td>
+                                <select id="kategori_layanan" name="kategori_layanan" required>
+                                    <option value="" disabled selected>-- Pilih Layanan Utama --</option>
+                                    <option value="customer_service">Layanan Pelanggan (CS)</option>
+                                    <option value="dukungan_teknis">Dukungan Teknis / IT</option>
+                                    <option value="fasilitas_umum">Fasilitas & Infrastruktur</option>
+                                    <option value="pembelian">Transaksi & Pembelian</option>
+                                </select>
+                            </td>
+                        </tr>
+                    </table>
+                </fieldset>
+
+                <!-- Fieldset 3: Evaluasi Kepuasan -->
+                <fieldset>
+                    <legend>III. Penilaian & Evaluasi</legend>
+                    <table class="form-layout" border="0">
+                        <tr>
+                            <th><label class="required">Tingkat kepuasan Anda secara keseluruhan?</label></th>
+                            <td>
+                                <div class="option-group">
+                                    <label class="option-item" for="puas5">
+                                        <input type="radio" id="puas5" name="tingkat_kepuasan" value="5" required> ⭐⭐⭐⭐⭐
+                                        (Sangat Puas)
+                                    </label>
+                                    <label class="option-item" for="puas4">
+                                        <input type="radio" id="puas4" name="tingkat_kepuasan" value="4"> ⭐⭐⭐⭐ (Puas)
+                                    </label>
+                                    <label class="option-item" for="puas3">
+                                        <input type="radio" id="puas3" name="tingkat_kepuasan" value="3"> ⭐⭐⭐ (Cukup)
+                                    </label>
+                                    <label class="option-item" for="puas2">
+                                        <input type="radio" id="puas2" name="tingkat_kepuasan" value="2"> ⭐⭐ (Kurang
+                                        Puas)
+                                    </label>
+                                    <label class="option-item" for="puas1">
+                                        <input type="radio" id="puas1" name="tingkat_kepuasan" value="1"> ⭐ (Sangat
+                                        Mengecewakan)
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><label>Aspek yang paling Anda hargai? <br><span
+                                        style="font-weight:400; color:var(--text-muted); font-size:0.85em;">(Bisa lebih
+                                        dari 1)</span></label></th>
+                            <td>
+                                <div class="option-group-horizontal">
+                                    <label class="option-item" for="aspek_kecepatan">
+                                        <input type="checkbox" id="aspek_kecepatan" name="aspek[]" value="kecepatan">
+                                        Kecepatan & Responsivitas
+                                    </label>
+                                    <label class="option-item" for="aspek_keramahan">
+                                        <input type="checkbox" id="aspek_keramahan" name="aspek[]" value="keramahan">
+                                        Keramahan & Kesopanan
+                                    </label>
+                                    <label class="option-item" for="aspek_kualitas">
+                                        <input type="checkbox" id="aspek_kualitas" name="aspek[]" value="kualitas">
+                                        Kualitas Layanan
+                                    </label>
+                                    <label class="option-item" for="aspek_solusi">
+                                        <input type="checkbox" id="aspek_solusi" name="aspek[]" value="solusi"> Akurasi
+                                        Solusi
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </fieldset>
+
+                <!-- Fieldset 4: Saran dan Masukan -->
+                <fieldset>
+                    <legend>IV. Umpan Balik Kualitatif</legend>
+                    <table class="form-layout" border="0">
+                        <tr>
+                            <th><label for="komentar">Komentar atau Saran Konstruktif Anda</label></th>
+                            <td>
+                                <textarea id="komentar" name="komentar"
+                                    placeholder="Silakan ceritakan pengalaman Anda atau berikan saran untuk perbaikan layanan kami di masa mendatang..."
+                                    maxlength="1000"></textarea>
+                            </td>
+                        </tr>
+                    </table>
+                </fieldset>
+
+                <!-- Tombol Aksi -->
+                <div class="button-group">
+                    <input type="reset" value="Reset Formulir">
+                    <input type="submit" value="Kirim Jawaban Survei">
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</body>
+
+</html>
